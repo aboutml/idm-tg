@@ -2,13 +2,21 @@
 // Запуск платформи на хостингу: слухає 0.0.0.0:$PORT, вхід за паролем (власна сторінка входу + cookie; також приймає HTTP Basic Auth).
 //   IDM_USER (за замовчуванням "idm"), IDM_PASSWORD (обов'язково), PORT (за замовчуванням 8080), IDM_DATA (папка даних, "data").
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import http from 'node:http';
+import path from 'node:path';
 import { createApp } from '../src/server.js';
 
 const USER = process.env.IDM_USER || 'idm';
 const PASS = process.env.IDM_PASSWORD;
 if (!PASS) { console.error('Не задано IDM_PASSWORD'); process.exit(1); }
-const app = createApp({ dataDir: process.env.IDM_DATA || 'data' });
+const DATA = process.env.IDM_DATA || 'data';
+// git не зберігає дати змін файлів, а платформа надає перевагу новішим файлам: відновлюємо оригінальні дати
+try {
+  const m = JSON.parse(fs.readFileSync(path.join(DATA, 'mtimes.json'), 'utf8'));
+  for (const [f, t] of Object.entries(m)) { const fp = path.join(DATA, f); if (fs.existsSync(fp)) fs.utimesSync(fp, t, t); }
+} catch (e) { console.warn('mtimes.json:', e.message); }
+const app = createApp({ dataDir: DATA });
 
 const eq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const TOKEN = crypto.createHmac('sha256', PASS).update(`idm-tg:${USER}`).digest('hex');
