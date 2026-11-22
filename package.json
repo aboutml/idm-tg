@@ -1,0 +1,20 @@
+{
+  "name": "idm-tg",
+  "version": "0.1.0",
+  "description": "Індекс соціотехнічної цифрової зрілості та стійкості територіальних громад України (IDM_TG)",
+  "type": "module",
+  "bin": {
+    "idm-tg": "bin/idm-tg.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/idm-tg.js serve"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "yaml": "^2.5.0"
+  }
+}

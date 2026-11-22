@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: idm-tg
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: IDM_USER
+        value: idm
+      - key: IDM_PASSWORD
+        sync: false

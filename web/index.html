@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГромадаПульс — цифрова зрілість і стійкість громад України</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6db5'/%3E%3Cpath d='M8 22V14M14 22V10M20 22V16M26 22V7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="ГромадаПульс — на головну">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M8 22V14M14 22V10M20 22V16M26 22V7"/></svg>
+      <span><b>ГромадаПульс</b><small>Цифрова зрілість і стійкість громад України</small></span>
+    </a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="topnav" aria-label="Меню">☰</button>
+    <div class="topnav" id="topnav">
+    <nav class="nav" aria-label="Розділи">
+      <a href="#/" data-nav="overview">Огляд</a>
+      <a href="#/hromady" data-nav="hromady">Громади</a>
+      <a href="#/mapa" data-nav="mapa">Мапа</a>
+      <a href="#/porivniannia" data-nav="compare">Порівняння<span class="count" id="cmp-count" hidden></span></a>
+    </nav>
+    <div class="navright">
+    <label class="quick"><span class="sr-only">Знайти громаду</span>
+      <input type="search" id="quick" list="quick-options" placeholder="Знайти громаду…" autocomplete="off"></label>
+    <datalist id="quick-options"></datalist>
+    <div class="navmenu" id="navmenu">
+      <button type="button" class="navmenu-btn" id="navmenu-btn" aria-expanded="false" aria-controls="navmenu-list" aria-haspopup="true">Про дані <span aria-hidden="true">▾</span></button>
+      <div class="navmenu-list" id="navmenu-list" role="menu" hidden>
+        <a href="#/metodyka" data-nav="metodyka" role="menuitem"><b>Методика</b><small>як рахується індекс, чутливість, валідація, обмеження</small></a>
+        <a href="#/metodyka" data-nav="slovnyk" data-scroll-after="slovnyk" role="menuitem"><b>Словник метрик</b><small>що означає кожен індекс і показник, джерела, кодова книга</small></a>
+        <a href="#/yakist" data-nav="yakist" role="menuitem"><b>Якість даних</b><small>зіставлення з реєстрами, пропуски, аномалії</small></a>
+        <div class="navmenu-foot"><span id="navmenu-foot"></span></div>
+      </div>
+    </div>
+    </div>
+    </div>
+  </div>
+</header>
+<main id="app" class="container" tabindex="-1"><p class="muted">Завантаження…</p></main>
+<footer class="container footer">ГромадаПульс · скринінговий індекс IDM-OD (методика IDM_TG) · дані: Prozorro, data.gov.ua, OpenBudget, Держстат (населення 2022), наказ Мінрозвитку №376 (статус території), межі — OCHA/HDX</footer>
+<div id="pop" role="tooltip" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
