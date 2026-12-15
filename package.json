@@ -2,6 +2,12 @@
   "name": "idm-tg",
   "version": "0.1.0",
   "description": "Індекс соціотехнічної цифрової зрілості та стійкості територіальних громад України (IDM_TG)",
+  "author": "Mykyta Lypniahov (https://orcid.org/0009-0006-3522-6159)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aboutml/idm-tg.git"
+  },
   "type": "module",
   "bin": {
     "idm-tg": "bin/idm-tg.js"
