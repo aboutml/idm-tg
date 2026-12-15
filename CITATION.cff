@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Якщо ви використовуєте цю програму, будь ласка, цитуйте її так. / If you use this software, please cite it as below."
+type: software
+title: "IDM-TG: індекс соціотехнічної цифрової зрілості та стійкості територіальних громад України"
+abstract: >-
+  Програмна реалізація методики оцінювання соціотехнічної цифрової зрілості
+  та стійкості територіальних громад України: скринінговий індекс за
+  відкритими даними (IDM-OD), індекс спроможності IDM_TG, індекс стійкості
+  й результатів IRO, ваги методом аналізу ієрархій, аналіз чутливості
+  Монте-Карло та анкета самооцінки для CDTO.
+authors:
+  - family-names: Lypniahov
+    given-names: Mykyta
+    affiliation: "Dnipro University of Technology"
+    orcid: "https://orcid.org/0009-0006-3522-6159"
+version: 0.1.0
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/aboutml/idm-tg"
+keywords:
+  - digital maturity
+  - local self-government
+  - territorial communities
+  - composite index
+  - open data
+  - AHP
+  - Ukraine
