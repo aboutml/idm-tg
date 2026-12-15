@@ -17,6 +17,11 @@ version: 0.1.0
 date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/aboutml/idm-tg"
+doi: 10.5281/zenodo.25245269
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25245270
+    description: "Version 0.1.0"
 keywords:
   - digital maturity
   - local self-government
